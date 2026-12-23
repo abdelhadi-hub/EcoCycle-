@@ -1,0 +1,98 @@
+.local h2,
+.local a.source {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.local h2 {
+  font-size: 24px;
+}
+.local .source {
+  color: #087654;
+  text-decoration: underline;
+  display: inline-flex;
+}
+.local .mix {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 64px;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+}
+.mix progress {
+  width: 100%;
+  min-width: 0;
+}
+.mix b {
+  text-align: right;
+}
+.local .figures {
+  flex-wrap: wrap;
+}
+.local {
+  margin-bottom: 26px;
+}
+.example {
+  border-bottom: 1px solid #c9ded6;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+}
+.example summary {
+  color: #106444;
+  background: #e1f3e8;
+}
+.quick {
+  max-width: 800px;
+  margin: 20px auto;
+}
+.quick .light {
+  margin-top: 0;
+}
+.quick-actions {
+  margin-bottom: 24px;
+}
+.quick .filters {
+  gap: 14px;
+}
+.quick h2 {
+  margin: 6px 0;
+}
+.quick form {
+  margin-top: 20px;
+}
+.quick form > label {
+  margin: 17px 0;
+}
+.quick form > button:last-child {
+  width: 100%;
+  justify-content: center;
+}
+.quick article {
+  min-width: 0;
+}
+.local progress {
+  accent-color: #00895e;
+}
+.local label {
+  text-transform: none;
+}
+.quick input,
+.quick select {
+  min-width: 0;
+  width: 100%;
+}
+.local input {
+  max-width: 100%;
+}
+@media (max-width: 650px) {
+  .local .mix {
+    grid-template-columns: 1.4fr 0.8fr 56px;
+    font-size: 13px;
+  }
+  .local h2 {
+    font-size: 21px;
+  }
+  .quick {
+    padding: 18px;
+  }
+}

@@ -1,0 +1,84 @@
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+.filters label {
+  margin: 0;
+  text-transform: capitalize;
+}
+.filters select {
+  min-width: 0;
+}
+.filters > * {
+  min-width: 0;
+}
+.banner {
+  padding: 32px;
+  border-radius: 18px;
+  background: linear-gradient(115deg, #0b4536, #168358);
+  color: white;
+  margin: 20px 0;
+}
+.banner button {
+  background: #c2f3a5;
+  color: #093d32;
+}
+.pill {
+  background: #e1f6e8;
+  padding: 4px 9px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+.lot h2 {
+  margin-top: 14px;
+}
+.figures {
+  display: flex;
+  gap: 18px;
+  background: #f1f7f2;
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 13px;
+}
+.figures b {
+  display: block;
+  font-size: 18px;
+  color: #126045;
+}
+.lot summary {
+  background: none;
+  color: #166344;
+  text-decoration: underline;
+  padding: 6px 0;
+}
+.lot details {
+  margin-bottom: 8px;
+}
+.lot button {
+  font-size: 14px;
+}
+.stats article {
+  padding: 16px;
+}
+.stats h2 {
+  font-size: 21px;
+}
+nav {
+  margin: 24px 0;
+}
+nav a {
+  margin: 0;
+  padding: 9px;
+}
+.toast {
+  z-index: 9999;
+  max-width: 80%;
+  pointer-events: none;
+}
+@media (min-width: 801px) and (max-width: 1100px) {
+  .cols {
+    grid-template-columns: 1fr;
+  }
+}

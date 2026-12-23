@@ -1,0 +1,36 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# Node
+node_modules/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+.local-key
+.market-key
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Build and temporary files
+dist/
+tmp/
+backup-*/
+output/
+
+# ML model weights
+*.pt
+
+# Uploaded files and evidence
+uploads/
+evidence/
+
+# OS
+.DS_Store
+Thumbs.db

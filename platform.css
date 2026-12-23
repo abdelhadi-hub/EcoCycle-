@@ -1,0 +1,155 @@
+.top,
+.top > div,
+.hero,
+.advert {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.top {
+  padding: 16px 4%;
+  background: #fff;
+  flex-wrap: wrap;
+  font-weight: 600;
+}
+.top > a:first-child {
+  margin-right: auto;
+}
+.top > div {
+  margin-left: auto;
+  gap: 6px;
+}
+.top button {
+  margin: 0;
+}
+.public main {
+  padding-top: 18px;
+}
+.public .hero {
+  background:
+    radial-gradient(circle at 90% 10%, #137a50, transparent 46%), #073e31;
+  padding: 6%;
+  color: white;
+  border-radius: 28px;
+  margin-bottom: 38px;
+  justify-content: space-between;
+}
+.hero h1 {
+  font-size: clamp(32px, 4.2vw, 76px);
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+  margin: 28px 0;
+}
+.hero em,
+.hero small {
+  font-style: normal;
+  color: #b7f59b;
+}
+.hero p {
+  max-width: 560px;
+  font-size: 18px;
+  color: #e0f1ea;
+}
+.hero button {
+  background: #b7f59b;
+  color: #093d32;
+  margin-right: 24px;
+}
+.heroSide {
+  display: grid;
+  gap: 10px;
+  max-width: 220px;
+  font-size: 18px;
+}
+.heroSide svg {
+  color: #b7f59b;
+}
+.heroSide b {
+  font-size: 24px;
+}
+.public footer {
+  padding: 24px 0;
+}
+.checks {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.advert {
+  padding: 12px;
+  background: #e3f0dd;
+  border-radius: 14px;
+  margin: 12px 0;
+}
+.advert img {
+  height: 55px;
+  max-width: 120px;
+  object-fit: contain;
+}
+.shell aside {
+  overflow: auto;
+  max-height: 100vh;
+  position: sticky;
+  top: 0;
+}
+.login article {
+  width: min(95%, 620px);
+  margin: 36px auto;
+}
+.filters select,
+select {
+  max-width: 100%;
+}
+.shell nav a {
+  padding: 8px;
+}
+.login section {
+  padding: 8%;
+}
+.login h1 {
+  font-size: clamp(32px, 4vw, 68px);
+}
+.public input {
+  min-width: 0;
+}
+.public h3 {
+  margin: 12px 0;
+}
+.public .stats article:first-child p {
+  color: white;
+}
+.public a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 880px) {
+  .top {
+    gap: 10px;
+    font-size: 13px;
+  }
+  .heroSide {
+    display: none;
+  }
+  .top > div {
+    order: -1;
+  }
+  .top > a:first-child {
+    order: -2;
+  }
+  .top button {
+    padding: 8px;
+  }
+  .shell aside {
+    z-index: 5;
+    position: relative;
+  }
+  .hero a {
+    display: block;
+    margin-top: 10px;
+  }
+  .login section h1 {
+    display: none;
+  }
+  .login article {
+    margin: 12px auto;
+  }
+}

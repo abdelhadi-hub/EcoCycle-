@@ -1,0 +1,37 @@
+const {chromium}=require('playwright-core'),assert=require('node:assert/strict'),fs=require('fs'),http=require('http')
+const srv=http.createServer((req,res)=>{let file='demo/dist'+(req.url=='/'?'/index.html':req.url);if(!fs.existsSync(file)){res.writeHead(404);return res.end()}res.setHeader('Content-Type',file.endsWith('js')?'application/javascript':file.endsWith('css')?'text/css':'text/html');res.end(fs.readFileSync(file))})
+;(async()=>{let b=await chromium.launch({channel:'chrome'});try{
+let p=await b.newPage();p.setDefaultTimeout(4500)
+let errors=[];p.on('pageerror',e=>{console.log('ERR',e.message);errors.push(e.message)})
+p.on('response',r=>{if(r.status()>=400)console.log('http',r.status(),r.url().slice(0,90))})
+let url=process.argv[2]
+if(!url){await new Promise(r=>srv.listen(0,'127.0.0.1',r));url='http://127.0.0.1:'+srv.address().port}
+await p.goto(url+'/#/Overview')
+let role=p.getByLabel('Demo role'),nav=x=>p.getByRole('link',{name:x,exact:true}).first().click()
+await role.waitFor()
+for(let r of ['industry','collector','contributor']){
+await role.selectOption(r);await p.waitForTimeout(150)
+let links=await p.locator('aside a').allTextContents()
+console.log(r,links.length)
+for(let x of links){await nav(x.trim());await p.waitForTimeout(100);assert(await p.locator('main').count()>0,x);if(x.trim()==='Intelligence')assert((await p.locator('main').innerText()).includes('Four trained'))}
+}
+await nav('Report')
+console.log(await p.locator('form').first().innerText())
+let field=k=>p.locator('[name='+k+']').first()
+await field('location').fill('Demo recycling point')
+await p.locator('form button').last().click()
+await p.waitForTimeout(200)
+console.log((await p.locator('main').innerText()).slice(0,265));assert((await p.locator('main').innerText()).includes('Demo recycling point'))
+await role.selectOption('collector');await nav('Marketplace');console.log((await p.locator('main').innerText()).slice(0,220))
+const lot=p.locator('.lot').filter({hasText:'#1001'}).first()
+for(let [k,v] of Object.entries({siteExpense:5,siteMinutes:10,bidKg:3,amount:90}))await lot.locator('[name='+k+']').fill(String(v))
+await lot.locator('[name=siteMaterial]').selectOption({label:'PET'})
+await lot.getByText('Submit offer',{exact:true}).click()
+await p.waitForTimeout(220)
+await role.selectOption('contributor');await nav('My reports')
+await lot.getByText('Accept offer',{exact:true}).click();await p.waitForTimeout(220)
+assert((await lot.innerText()).includes('Accepted'))
+console.log('Quote and acceptance passed')
+assert.equal(errors.length,0)
+await p.goto('https://ecocycle-ai-pitch.rosyhippo128.chatgpt.site');await p.waitForTimeout(900);console.log('Pitch',await p.title(),await p.locator('section').count(),await p.locator('#count').innerText());await p.keyboard.press('ArrowRight');console.log(await p.locator('#count').innerText())
+}finally{await b.close();srv.close()}})()
